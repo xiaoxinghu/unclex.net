@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unclex.net design system</title>
+<link rel="stylesheet" href="./index.css">
+<style>
+/* Preview-only chrome. Nothing here is part of the system. */
+.sheet { padding: var(--space-8) clamp(1rem, 5vw, 3.5rem) var(--space-12); }
+.sheet > section { margin-top: var(--space-12); }
+.sheet > section + section { margin-top: var(--space-16); }
+.sheet h2 { margin-bottom: var(--space-4); }
+.sheet h2 small { font-weight: var(--weight-normal); color: var(--color-fg-muted); margin-left: var(--space-3); }
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--text-sm); color: var(--color-fg-muted); margin-top: var(--space-6); }
+.controls label { display: inline-flex; gap: var(--space-2); align-items: center; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-3); }
+.swatch { border: var(--rule); font-size: var(--text-xs); }
+.swatch i { display: block; height: 3rem; border-bottom: var(--rule); }
+.swatch b { display: block; padding: var(--space-2) var(--space-2) 0; font-weight: var(--weight-medium); }
+.swatch span { display: block; padding: 0 var(--space-2) var(--space-2); color: var(--color-fg-muted); }
+.type-row { display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--rule); }
+.type-row code { background: none; color: var(--color-fg-muted); font-size: var(--text-xs); padding: 0; }
+.space-row { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-xs); color: var(--color-fg-muted); padding: var(--space-1) 0; }
+.space-row i { display: block; height: var(--space-3); background: var(--color-accent); }
+.space-row code { background: none; padding: 0; color: var(--color-fg-strong); width: 6rem; }
+.edge-demo { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.edge-demo > div { padding: var(--space-4); font-size: var(--text-sm); }
+.dot { display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5em; border: 1.5px solid; border-radius: 50%; }
+</style>
+</head>
+<body>
+<main class="page" style="padding-top: var(--space-6)">
+<div class="card sheet">
+	<h1>Design system</h1>
+	<p style="font-size: var(--text-xl); margin-top: var(--space-4); max-width: var(--width-prose)">Tokens and base element styles for unclex.net: cards in one column, in two themes: Dawn and Tokyo Night. This page is a spec sheet: everything on it is rendered from <code>design/index.css</code>, so what you see is what the site will get.</p>
+	<div class="controls">
+		<span>theme</span>
+		<label><input type="radio" name="theme" value="" checked> dawn</label>
+		<label><input type="radio" name="theme" value="tokyo-night"> tokyo night</label>
+	</div>
+
+	<section>
+		<h2>Colour <small>--color-*</small></h2>
+		<div class="swatches" id="swatches"></div>
+	</section>
+
+	<section>
+		<h2>Type <small>--text-*, --font-*</small></h2>
+		<div class="type-row"><code>--text-display</code><span style="font-size: var(--text-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: var(--weight-bold); color: var(--color-fg-strong)">Uncle X</span></div>
+		<div class="type-row"><code>--text-3xl</code><span style="font-size: var(--text-3xl); line-height: 1.2; font-weight: var(--weight-bold); color: var(--color-fg-strong)">A name at the top of a card</span></div>
+		<div class="type-row"><code>--text-2xl</code><span style="font-size: var(--text-2xl); line-height: var(--leading-snug); font-weight: var(--weight-bold); color: var(--color-fg-strong)">Section heading in prose</span></div>
+		<div class="type-row"><code>--text-xl</code><span style="font-size: var(--text-xl); color: var(--color-fg-strong)">Lead paragraph, a card's heading</span></div>
+		<div class="type-row"><code>--text-lg</code><span style="font-size: var(--text-lg); line-height: var(--leading-prose)">Article prose. Human software engineer, <em>“wasting time”</em> writing code.</span></div>
+		<div class="type-row"><code>--text-md</code><span style="font-size: var(--text-md)">Default text: nav, feed text, the size the page starts at.</span></div>
+		<div class="type-row"><code>--text-sm</code><span style="font-size: var(--text-sm); color: var(--color-fg-muted)">Dates, descriptions, code blocks · Feb 27, 2026</span></div>
+		<div class="type-row"><code>--text-xs</code><span style="font-size: var(--text-xs); color: var(--color-fg-muted)">Labels, tiny meta · Emacs package</span></div>
+	</section>
+
+	<section>
+		<h2>Spacing <small>--space-*</small></h2>
+		<div id="spaces"></div>
+	</section>
+
+	<section>
+		<h2>Edges <small>--border, --rule, --outline, .card</small></h2>
+		<div class="edge-demo">
+			<div class="card">.card: --border on --color-surface, --radius-card</div>
+			<div style="border: var(--outline); border-radius: var(--radius-pill); padding-inline: var(--space-5)">--outline, --radius-pill</div>
+			<div style="border-bottom: var(--rule)">--rule, the hairline between rows</div>
+			<div style="background: var(--color-inset); border: var(--rule); border-radius: var(--radius-inner)">--color-inset, sunk, --radius-inner</div>
+			<div><span style="background: var(--color-chip); border: var(--rule); border-radius: var(--radius-pill); padding: 4px 14px; color: var(--color-fg-strong)">--color-chip</span></div>
+			<div><span class="dot" style="background: var(--color-ok); border-color: var(--color-ok)"></span>active &nbsp; <span class="dot" style="border-color: var(--color-warn)"></span>wip &nbsp; <mark>selection</mark></div>
+		</div>
+	</section>
+
+	<section>
+		<h2>Elements <small>base.css + .prose</small></h2>
+		<div class="prose">
+			<h1>Overview</h1>
+			<p>M-x is a macOS utility that makes Emacs a system-wide automation backend. The name mirrors Emacs’ own <code>M-x</code>, the universal entry point for running anything. It’s a UI-less menu bar app, and <a href="#">this is a link</a> with <strong>strong text</strong> and <em>emphasis</em>.</p>
+			<h2>Installation</h2>
+			<pre><code>brew tap xiaoxinghu/tools
+brew install --cask m-x</code></pre>
+			<p>It registers two URL schemes and manages global shortcuts that persist across restarts:</p>
+			<ul>
+				<li><code>emacs://eval?expr=…</code> runs Elisp through emacsclient</li>
+				<li><code>emacs://open?file=…</code> opens a file
+					<ul><li>nested item</li></ul>
+				</li>
+				<li><code>org-protocol://</code> passed straight through</li>
+			</ul>
+			<ol><li>First</li><li>Second</li></ol>
+			<blockquote>Content is the interface. Layout exists to reveal structure, not to decorate.</blockquote>
+			<h3>A table</h3>
+			<table>
+				<thead><tr><th>Project</th><th>Status</th><th>Updated</th></tr></thead>
+				<tbody>
+					<tr><td>Redline</td><td>active</td><td>2026-02-10</td></tr>
+					<tr><td>launcher.el</td><td>wip</td><td>2026-02-19</td></tr>
+				</tbody>
+			</table>
+			<figure>
+				<div style="aspect-ratio: 16/7; border: var(--outline); border-radius: var(--radius-inner); background: var(--color-inset)"></div>
+				<figcaption>A figure with its caption</figcaption>
+			</figure>
+			<dl><dt>Web view</dt><dd>the system WebKit view</dd><dt>Terminal view</dt><dd>a native Ghostty terminal</dd></dl>
+			<hr>
+			<p>Last paragraph after a rule.</p>
+		</div>
+	</section>
+</div>
+</main>
+<script>
+(function () {
+	var root = document.documentElement;
+	var saved = { theme: localStorage.getItem('ds-theme') || '' };
+	function apply(name, value) {
+		if (value) root.setAttribute('data-' + name, value); else root.removeAttribute('data-' + name);
+		try { localStorage.setItem('ds-' + name, value); } catch (e) {}
+		render();
+	}
+	['theme'].forEach(function (name) {
+		document.querySelectorAll('input[name=' + name + ']').forEach(function (input) {
+			input.checked = input.value === saved[name];
+			input.addEventListener('change', function () { apply(name, input.value); });
+		});
+		if (saved[name]) root.setAttribute('data-' + name, saved[name]);
+	});
+
+	var colors = ['bg','surface','inset','chip','fg-strong','fg','fg-muted','border','border-strong','accent','on-accent','solid','on-solid','selection','ok','warn'];
+	var spaces = ['1','2','3','4','5','6','8','12','16'];
+	function toHex(rgb) {
+		var m = rgb.match(/\d+/g);
+		if (!m) return rgb;
+		return '#' + m.slice(0, 3).map(function (n) { return (+n).toString(16).padStart(2, '0'); }).join('');
+	}
+	function render() {
+		var cs = getComputedStyle(root);
+		var box = document.getElementById('swatches');
+		box.innerHTML = colors.map(function (c) {
+			return '<div class="swatch"><i style="background: var(--color-' + c + ')"></i><b>--color-' + c + '</b><span></span></div>';
+		}).join('');
+		box.querySelectorAll('.swatch').forEach(function (el) {
+			el.querySelector('span').textContent = toHex(getComputedStyle(el.querySelector('i')).backgroundColor);
+		});
+		document.getElementById('spaces').innerHTML = spaces.map(function (s) {
+			var v = cs.getPropertyValue('--space-' + s).trim();
+			return '<div class="space-row"><code>--space-' + s + '</code><i style="width: var(--space-' + s + ')"></i>' + v + '</div>';
+		}).join('');
+	}
+	render();
+	matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+})();
+</script>
+</body>
+</html>

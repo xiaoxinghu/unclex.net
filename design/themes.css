@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Themes
+   --------------------------------------------------------------------------
+   One switch on <html>:
+
+     data-theme="dawn" | "tokyo-night"
+
+   The script in index.html sets it before the first paint: the theme the
+   reader picked with the switch in the header, or without a pick, Dawn for
+   a light OS and Tokyo Night for a dark one. Without JavaScript the site is
+   Dawn, the default in tokens.css.
+
+   A theme is one block that overrides the theme tokens of tokens.css. It
+   may change colour, font, type sizes, corners and border weight, and
+   nothing else: no selectors for components here.
+
+   To add a theme: copy a block, change the values, and add its name to the
+   `themes` list in index.html. Do not add new token names here; add them
+   to tokens.css first, with Dawn's value.
+   ========================================================================== */
+
+/* Tokyo Night: the site in a terminal's clothes. One mono family, square
+   corners, heavier edges, numbered lowercase nav. */
+:root[data-theme="tokyo-night"] {
+	color-scheme: dark;
+	--theme-name: "Tokyo Night";
+
+	--color-bg: #16161e;
+	--color-surface: #1a1b26;
+	--color-inset: #16161e;
+	--color-chip: #1f2335;
+	--color-portrait: #c0caf5;
+
+	--color-fg-strong: #c0caf5;
+	--color-fg: #c0caf5;
+	--color-fg-muted: #8690b8;
+
+	--color-border: #292e42;
+	--color-border-strong: #414868;
+
+	--color-accent: #7aa2f7;
+	--color-on-accent: #16161e;
+	--color-solid: #7aa2f7;
+	--color-on-solid: #16161e;
+	--color-selection: #33467c;
+
+	--color-ok: #9ece6a;
+	--color-warn: #e0af68;
+
+	--tint-1: #bb9af7;
+	--tint-2: #7aa2f7;
+	--tint-3: #e0af68;
+	--tint-4: #7dcfff;
+	--tint-5: #ff9e64;
+	--tint-6: #f7768e;
+	--tint-7: #9ece6a;
+
+	/* Mono runs wide, so every step sits a little under Dawn's. */
+	--font-body: var(--font-mono);
+	--text-xs: 0.78125rem; /* 12.5 */
+	--text-sm: 0.8125rem; /* 13 */
+	--text-md: 0.9375rem; /* 15 */
+	--text-lg: 0.9375rem; /* 15 */
+	--text-xl: 1rem; /* 16 */
+	--text-2xl: 1.25rem; /* 20 */
+	--text-3xl: 1.4375rem; /* 23 */
+	--text-display: clamp(1.75rem, 6vw, 2.25rem); /* 28–36 */
+	--text-code: 1em;
+	--leading-normal: 1.55;
+	--leading-prose: 1.75;
+
+	--border-width: 2px;
+	--radius-card: 0;
+	--radius-inner: 0;
+	--radius-small: 0;
+	--radius-pill: 0;
+	--radius-round: 0;
+	--radius-icon: 0;
+	--shadow-raised: none;
+
+	--nav-current-bg: var(--color-accent);
+	--nav-current-fg: var(--color-on-accent);
+	--nav-num: inline;
+	--nav-case: lowercase;
+	--quiet-bg: transparent;
+	--quiet-border: var(--color-accent);
+}

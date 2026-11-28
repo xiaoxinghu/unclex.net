@@ -1,0 +1,96 @@
+/* The feed's side column: the profile card and a few projects. The posts
+   themselves are in _post.css. */
+
+.profile {
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+	padding: var(--space-6);
+}
+
+/* 400px source shown at 96px, sharp on 2x screens. */
+.profile > img {
+	width: 6rem;
+	height: 6rem;
+	border: var(--rule);
+	border-radius: var(--radius-round);
+	background: var(--color-portrait);
+	object-fit: cover;
+}
+
+.profile h1 {
+	font-size: var(--text-3xl);
+	line-height: 1.2;
+	letter-spacing: normal;
+}
+
+/* The org body arrives in a wrapper div, so rhythm is set on the paragraphs:
+   the first is the line everyone reads, the rest is the small print. */
+.profile-intro {
+	text-wrap: pretty;
+}
+
+.profile-intro p + p {
+	margin-top: 0.875rem;
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+.profile-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) 1.125rem;
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+.profile-stats a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.profile-stats a:hover {
+	color: var(--color-accent);
+}
+
+.profile-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.profile-buttons .button {
+	flex: 1 1 6rem;
+}
+
+/* ---- A few projects ----------------------------------------------------- */
+.feed-apps {
+	padding: var(--space-5) var(--space-6) 0.625rem;
+}
+
+.feed-apps h2 {
+	margin-bottom: var(--space-2);
+}
+
+.feed-apps-all {
+	display: flex;
+	align-items: center;
+	min-height: var(--hit);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	text-decoration: none;
+}
+
+/* Stacked, the posts come right after the profile; the header has Projects. */
+@media (max-width: 57.99rem) {
+	.feed-apps {
+		display: none;
+	}
+}
+
+.feed-end {
+	margin-top: var(--space-3);
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+	text-align: center;
+}

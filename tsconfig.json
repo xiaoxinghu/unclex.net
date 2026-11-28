@@ -1,0 +1,27 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"allowImportingTsExtensions": true,
+		// Until an orga-build with --site is on npm, its types come from the
+		// local checkout beside this one: `paths` here and the content.d.ts in
+		// `include`. Then make orga-build a devDependency, delete both, and
+		// start types.d.ts with /// <reference types="orga-build/client" />.
+		"paths": {
+			"orga-build": ["../../orgapp/orgajs/packages/orga-build/index.d.ts"]
+		}
+	},
+	"include": [
+		"../../orgapp/orgajs/packages/orga-build/lib/content.d.ts",
+		"types.d.ts",
+		"orga.site.ts",
+		"lib",
+		"views",
+		"endpoints"
+	]
+}

@@ -1,0 +1,38 @@
+/* A group: a card with a small heading, for the side column of a page. */
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	font-size: var(--text-sm);
+}
+
+.group h2 {
+	font-size: var(--text-md);
+}
+
+.group h2 span {
+	font-weight: var(--weight-normal);
+	color: var(--color-fg-muted);
+}
+
+.group > a {
+	color: var(--color-fg-muted);
+	text-decoration: none;
+}
+
+.group > a:hover {
+	color: var(--color-accent);
+}
+
+/* ---- Two-line link ------------------------------------------------------ */
+.group .stack-link {
+	display: flex;
+	flex-direction: column;
+	color: var(--color-fg-strong);
+}
+
+.stack-link small {
+	font-size: var(--text-xs);
+	color: var(--color-fg-muted);
+}

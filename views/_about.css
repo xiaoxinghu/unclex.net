@@ -1,0 +1,34 @@
+/* About: a card with the portrait and contact facts, beside the letter. */
+
+.about-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	padding: var(--space-6);
+}
+
+/* 400px source shown at 96px, sharp on 2x screens. */
+.about-card img {
+	width: 6rem;
+	height: 6rem;
+	border: var(--rule);
+	border-radius: var(--radius-round);
+	background: var(--color-portrait);
+	object-fit: cover;
+}
+
+.about-name {
+	font-size: var(--text-xl);
+	font-weight: var(--weight-bold);
+	color: var(--color-fg-strong);
+}
+
+.about-role {
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+/* The letter is one card, not a column of cards. */
+.about > .main {
+	display: block;
+}

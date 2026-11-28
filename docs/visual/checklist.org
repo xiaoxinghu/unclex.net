@@ -1,0 +1,52 @@
+#+TITLE: Design With Real Checklist (Core)
+#+SUBTITLE: xiaoxing.dev
+#+DESCRIPTION: The essential design review checklist. If these items pass, the design is likely aligned.
+#+OPTIONS: toc:nil
+
+* 1. Content First
+- [ ] Is the content still clear if all styling is removed?
+- [ ] Does text carry the meaning, not decoration?
+- [ ] Is readability preserved for long-form reading?
+
+* 2. Structure Over Decoration
+- [ ] Does every visual element express structure or hierarchy?
+- [ ] Is spacing doing more work than color or borders?
+- [ ] Could anything decorative be removed without losing meaning?
+
+* 3. Metaphor Commitment
+- [ ] Does the page commit to *one* metaphor (JRPG, man page, TUI)?
+- [ ] Does the metaphor match the page’s purpose (browse vs read)?
+- [ ] Are nostalgic elements structural, not gimmicky?
+
+* 4. Visual Restraint
+- [ ] Is the color palette minimal and intentional?
+- [ ] Is bold used before color for emphasis?
+- [ ] Does nothing feel flashy or attention-seeking?
+
+* 5. Typography Discipline
+- [ ] Is monospace the default unless clearly justified?
+- [ ] Are font size and spacing doing the hierarchy work?
+- [ ] Is line length comfortable for the page type?
+
+* 6. Boxes Are Meaningful
+- [ ] Are boxes used sparingly and deliberately?
+- [ ] Does each box contain a coherent unit of meaning?
+- [ ] Are boxes never used just to “look nice”?
+
+* 7. Interaction Is Boring (On Purpose)
+- [ ] Are interactions obvious without explanation?
+- [ ] Is feedback immediate and subtle?
+- [ ] Are there no animations without functional purpose?
+
+* 8. Longevity Check
+- [ ] Will this still feel reasonable in five years?
+- [ ] Does it avoid trends and fashionable UI patterns?
+- [ ] Is it easy to maintain and extend?
+
+* Final Rule
+- [ ] Does this feel closer to a TUI or editor than a marketing site?
+
+If unsure:
+- Simplify.
+- Remove.
+- Re-check content clarity.

@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Base element styles
+   --------------------------------------------------------------------------
+   What an element looks like with no class on it. Only general HTML here:
+   page-specific chrome (the header, posts, fact lists) belongs in custom CSS
+   next to its component.
+
+   Base sets *appearance* only. Vertical rhythm (margins between blocks)
+   lives in layout.css under .prose, so components can lay things out
+   without fighting default margins.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: var(--font-body);
+	font-size: 100%;
+	line-height: var(--leading-normal);
+	color: var(--color-fg);
+	background-color: var(--color-bg);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-size: var(--text-md);
+}
+
+/* ---- Blocks: no default margins ----------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd,
+blockquote,
+pre,
+figure,
+table,
+hr {
+	margin: 0;
+}
+
+/* ---- Headings ----------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--color-fg-strong);
+	font-size: inherit;
+	font-weight: var(--weight-bold);
+	line-height: var(--leading-snug);
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--text-display);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
+}
+
+h2 {
+	font-size: var(--text-xl);
+}
+
+/* ---- Inline text -------------------------------------------------------- */
+/* A bare link is accent-coloured and underlined. Chrome (nav, cards) turns
+   the underline off in its own CSS and takes the accent on hover instead. */
+a {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+/* The transition is declared on the hover state only: colours ease in under
+   the pointer and nothing can animate while a page is still loading. */
+a:hover {
+	text-decoration-color: currentColor;
+	transition:
+		color var(--duration),
+		background-color var(--duration),
+		text-decoration-color var(--duration);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+strong,
+b {
+	color: var(--color-fg-strong);
+	font-weight: var(--weight-bold);
+}
+
+small {
+	font-size: var(--text-sm);
+}
+
+mark,
+::selection {
+	background: var(--color-selection);
+	color: var(--color-fg-strong);
+}
+
+/* ---- Code --------------------------------------------------------------- */
+/* Always mono. --text-code evens it out against the theme's body font: the
+   mono runs larger than the sans at the same size. */
+code,
+kbd,
+samp,
+pre {
+	font-family: var(--font-mono);
+}
+
+code,
+kbd {
+	font-size: var(--text-code);
+	color: var(--color-fg-strong);
+	background: var(--color-chip);
+	border-radius: var(--radius-small);
+	padding: 0.05em 0.4em;
+}
+
+pre {
+	font-size: var(--text-sm);
+	line-height: 1.65;
+	color: var(--color-fg-strong);
+	background: var(--color-inset);
+	border: var(--rule);
+	border-radius: var(--radius-inner);
+	padding: var(--space-4);
+	overflow-x: auto;
+	tab-size: 4;
+}
+
+pre code {
+	font-size: inherit;
+	color: inherit;
+	background: none;
+	border-radius: 0;
+	padding: 0;
+}
+
+/* rehype-pretty-code gives every token a light and a dark colour as
+   variables; the theme's color-scheme picks one. */
+pre code span {
+	color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+/* ---- Lists -------------------------------------------------------------- */
+ul,
+ol {
+	padding-left: 1.5em;
+}
+
+::marker {
+	color: var(--color-fg-muted);
+}
+
+dt {
+	color: var(--color-fg-strong);
+	font-weight: var(--weight-bold);
+}
+
+/* ---- Quotes and rules --------------------------------------------------- */
+blockquote {
+	padding-left: var(--space-4);
+	border-left: 2px solid var(--color-border-strong);
+	color: var(--color-fg-muted);
+}
+
+hr {
+	border: 0;
+	border-top: var(--rule);
+}
+
+/* ---- Tables ------------------------------------------------------------- */
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th {
+	font-weight: var(--weight-normal);
+	color: var(--color-fg-muted);
+	text-align: left;
+}
+
+th,
+td {
+	padding: var(--space-2) var(--space-3);
+	border-bottom: var(--rule);
+	vertical-align: top;
+}
+
+/* ---- Media -------------------------------------------------------------- */
+img,
+video,
+svg,
+canvas {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+figcaption {
+	margin-top: var(--space-2);
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+/* ---- Forms (rare) ------------------------------------------------------- */
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+/* ---- Helpers ------------------------------------------------------------ */
+/* For a heading or label that only a screen reader needs. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Controls that only work with JavaScript (the theme switch, copy link).
+   The script in index.html puts `js` on <html>. */
+:root:not(.js) [data-js] {
+	display: none;
+}
+
+/* ---- Motion ------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0s !important;
+		animation-duration: 0s !important;
+	}
+}

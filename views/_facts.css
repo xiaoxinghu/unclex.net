@@ -1,0 +1,23 @@
+/* Facts: label and value pairs in two columns, e.g. status, tags, repo. */
+
+.facts {
+	display: grid;
+	grid-template-columns: 5.25rem minmax(0, 1fr);
+	gap: var(--space-2) var(--space-3);
+	font-size: var(--text-sm);
+}
+
+.facts dt {
+	font-weight: var(--weight-normal);
+	color: var(--color-fg-muted);
+}
+
+.facts dd {
+	color: var(--color-fg-strong);
+	overflow-wrap: anywhere;
+}
+
+.facts .status {
+	font-size: inherit;
+	color: inherit;
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="alternate" type="application/rss+xml" title="Uncle X" href="https://unclex.net/rss.xml" />
+		<!-- The body font of the theme each OS scheme starts with. -->
+		<link rel="preload" href="/design/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: light)" />
+		<link rel="preload" href="/design/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: dark)" />
+		<script>
+			// The site's only script, inline so the theme is set before the
+			// first paint. It picks the theme (see design/themes.css), and
+			// runs the two kinds of button that need JavaScript: the theme
+			// switch and "Copy link".
+			;(() => {
+				const themes = ['dawn', 'tokyo-night']
+				const root = document.documentElement
+				const dark = matchMedia('(prefers-color-scheme: dark)')
+				const picked = () => {
+					try {
+						return localStorage.getItem('theme')
+					} catch {
+						return null
+					}
+				}
+				const apply = () => {
+					const theme = picked()
+					root.dataset.theme = themes.includes(theme)
+						? theme
+						: dark.matches
+							? 'tokyo-night'
+							: 'dawn'
+				}
+				apply()
+				root.classList.add('js')
+				dark.addEventListener('change', apply)
+
+				addEventListener('click', (event) => {
+					const target = event.target instanceof Element ? event.target : null
+					if (target?.closest('[data-theme-switch]')) {
+						const next =
+							themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length]
+						try {
+							localStorage.setItem('theme', next)
+						} catch {}
+						root.dataset.theme = next
+						return
+					}
+					const copy = target?.closest('[data-copy]')
+					if (copy) {
+						const label = copy.querySelector('span')
+						const url = new URL(copy.dataset.copy, location.href).href
+						navigator.clipboard
+							?.writeText(url)
+							.then(() => {
+								if (!label || copy.dataset.copied) return
+								const text = label.textContent
+								copy.dataset.copied = ''
+								label.textContent = 'Copied'
+								setTimeout(() => {
+									label.textContent = text
+									delete copy.dataset.copied
+								}, 1500)
+							})
+							.catch(() => {})
+					}
+				})
+			})()
+		</script>
+		<title>%orga.title%</title>
+		<meta name="description" content="%orga.description%" />
+		<meta name="keywords" content="%orga.keywords%" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="%orga.title%" />
+		<meta property="og:description" content="%orga.description%" />
+		<meta property="og:url" content="%orga.url%" />
+		<meta property="og:image" content="%orga.image|https://unclex.net/og-image.jpg%" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="%orga.title%" />
+		<meta name="twitter:description" content="%orga.description%" />
+		<meta name="twitter:image" content="%orga.image|https://unclex.net/og-image.jpg%" />
+	</head>
+	<body>
+		<div id="root"></div>
+	</body>
+</html>

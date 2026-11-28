@@ -1,0 +1,29 @@
+/* Status: a dot and a word. The dot carries the colour and the shape
+   (filled = live, ring = not yet); the word stays text-coloured. */
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: var(--text-xs);
+	color: var(--color-fg-muted);
+	white-space: nowrap;
+}
+
+.status::before {
+	content: "";
+	flex: none;
+	width: 0.5rem;
+	height: 0.5rem;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+}
+
+.status[data-tone="ok"]::before {
+	background: var(--color-ok);
+	border-color: var(--color-ok);
+}
+
+.status[data-tone="warn"]::before {
+	border-color: var(--color-warn);
+}

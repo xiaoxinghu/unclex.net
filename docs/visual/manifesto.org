@@ -1,0 +1,150 @@
+#+TITLE: Design Manifesto
+#+SUBTITLE: xiaoxing.dev
+#+AUTHOR: Xiaoxing Hu
+#+DESCRIPTION: A manifesto describing the design philosophy, constraints, and decisions behind xiaoxing.dev, intended to provide big-picture context for anyone working on the site.
+#+OPTIONS: toc:nil
+
+* Purpose
+This document explains *why* the site looks and behaves the way it does.
+
+It is not a style guide, nor a component catalog.
+It is a statement of intent, constraints, and values.
+
+The site is content-heavy, author-driven, and long-lived.
+Design exists to *support thinking*, not to attract attention.
+
+Anyone working on this site should understand these principles before making visual or structural changes.
+
+* Core Beliefs
+** Simplicity Is a Feature
+- Visual simplicity is not a lack of effort.
+- Removing options, colors, and effects is a deliberate design act.
+- The site should feel calm, predictable, and trustworthy.
+
+** Constraints Enable Clarity
+- Limited tools force better abstraction.
+- Plain text, simple boxes, and minimal color encourage structural thinking.
+- This mirrors the philosophy of Emacs, org-mode, and TUI/CLI tools.
+
+** Content Is the Interface
+- Text is the primary UI element.
+- Layout exists to reveal structure, not to decorate.
+- If the CSS is removed, the content should still make sense.
+
+** Nostalgia Is Structural, Not Decorative
+- Retro influences (JRPG, man pages, terminals) are used for *information layout*, not visual gimmicks.
+- Pixel art and boxed UIs are punctuation, not prose.
+
+* Visual Influences
+The site draws inspiration from:
+- 90s JRPG system dialogs and manuals (SNES-era)
+- Unix man pages and info documentation
+- Terminal and TUI applications
+- Emacs buffers (org-mode, help, Magit)
+
+These influences are unified by:
+- Rectangular layouts
+- Text-first presentation
+- Clear hierarchy through spacing and rules
+
+* Page-Specific Metaphors
+Different pages serve different cognitive modes.
+Each page commits to a single metaphor.
+
+** Landing Pages (Browsing Mode)
+- Purpose: scanning and discovery
+- Style: JRPG system/dialog boxes
+- Use of boxed “cards” for projects
+- Metadata is visible and explicit
+- Nostalgia is allowed, but restrained
+
+** Project Detail Pages (Understanding Mode)
+- Purpose: deep technical reading
+- Style: man page + TUI
+- Minimal boxes, strong typographic hierarchy
+- Dense but scannable information
+- No decorative UI elements
+
+** Writing Pages (Reading Mode)
+- Purpose: sustained reading
+- Style: softened TUI / info page
+- Narrower width, relaxed spacing
+- Minimal visual interruptions
+- Focus on rhythm and clarity
+
+** About / Contact Pages (Personal Context)
+- Purpose: human context and identity
+- Style: JRPG character sheet
+- Structured fields and stats
+- Playful but sincere
+- No irony or parody
+
+* Global Layout Philosophy
+The global layout acts as *infrastructure*, not content.
+
+- Navigation is quiet and unobtrusive
+- Lines and separators are functional
+- The frame should feel like a terminal window or editor frame
+- The page content is always the focus
+
+The global layout should never compete with page-level metaphors.
+
+* Design System Scope
+This site uses a *site-specific design token system*.
+
+It intentionally avoids:
+- Generic component abstractions
+- Marketing-oriented patterns
+- Highly flexible theming
+- Visual novelty
+
+The design system exists to:
+- Preserve coherence
+- Prevent design drift
+- Support long-term maintainability
+
+* Interaction Principles
+- Interaction feedback is minimal and immediate
+- No animations without functional purpose
+- Hover and focus states are subtle but clear
+- Buttons are text-first, not visual-first
+
+If an interaction is not obvious without styling, it should be reconsidered.
+
+* Accessibility & Longevity
+- High contrast and readable typography are mandatory
+- The site should age gracefully over years
+- Design should not depend on trends or frameworks
+- Content must remain readable across devices and contexts
+
+* What This Site Is Not
+This site is not:
+- A marketing landing page
+- A visual portfolio
+- A design playground
+- A trend-driven product site
+
+It is:
+- A working document
+- A public knowledge base
+- A professional and personal archive
+
+* Decision-Making Rule
+When unsure about a design choice, ask:
+
+- Does this help the reader understand the content?
+- Would this still work in plain text?
+- Is this expressing structure or adding decoration?
+- Does this feel closer to a TUI than a landing page?
+
+If the answer is unclear, simplify.
+
+* Closing Statement
+This site values:
+- Thoughtfulness over flash
+- Structure over aesthetics
+- Constraints over flexibility
+- Longevity over novelty
+
+Design serves the work.
+Everything else is optional.

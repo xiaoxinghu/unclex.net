@@ -1,0 +1,104 @@
+/* Entry page (a project or a piece of writing): facts, document, links. */
+
+.entry-facts {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.entry-more-inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.entry-back {
+	align-self: start;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	text-decoration: none;
+}
+
+.entry-notice {
+	margin-bottom: var(--space-6);
+	padding: var(--space-2) var(--space-3);
+	border: 2px solid var(--color-warn);
+	border-radius: var(--radius-small);
+	font-size: var(--text-sm);
+	color: var(--color-fg-strong);
+}
+
+.entry-foot {
+	max-width: var(--width-prose);
+	margin-top: var(--space-8);
+	padding-top: var(--space-2);
+	border-top: var(--rule);
+}
+
+/* ---- A post's head: the portrait and byline over the title -------------- */
+.post-head-by {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+/* ---- A project's head: icon, name and Get on one line ------------------- */
+.app-head-main {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3) var(--space-4);
+}
+
+.app-head-main > div {
+	flex: 1 1 10rem;
+	min-width: 0;
+}
+
+.app-head-kind {
+	color: var(--color-fg-muted);
+}
+
+/* Wide: facts over links in the side column, the document beside both. The
+   links take the leftover height and follow the scroll, so "On this page"
+   stays in reach through a long document. */
+@media (min-width: 58rem) {
+	.entry {
+		grid-template-rows: auto 1fr;
+		grid-template-areas:
+			"facts main"
+			"more main";
+	}
+
+	.entry:not([data-more]) {
+		grid-template-areas:
+			"facts main"
+			". main";
+	}
+
+	.entry-facts {
+		grid-area: facts;
+	}
+
+	.entry-main {
+		grid-area: main;
+	}
+
+	.entry-more {
+		grid-area: more;
+		align-self: stretch;
+	}
+
+	.entry-more-inner {
+		position: sticky;
+		top: var(--space-4);
+	}
+}
+
+@media print {
+	.entry-facts,
+	.entry-more,
+	.entry-foot {
+		display: none;
+	}
+}

@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Layout primitives
+   --------------------------------------------------------------------------
+   Four classes. Everything else is written per page in custom CSS.
+
+   .page      the whole page: header, content and footer in one centred
+              column
+   .columns   a side column beside a main one; they stack on a narrow
+              screen. Children take .side and .main.
+   .card      a surface with an edge and the theme's corners. data-roomy is
+              for a card that holds a document.
+   .prose     reading measure + vertical rhythm for rendered org content
+   ========================================================================== */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	width: 100%;
+	max-width: var(--width-page);
+	min-height: 100vh;
+	margin-inline: auto;
+	padding: 0 var(--page-pad) var(--space-8);
+}
+
+/* A grid, so a page can also place cards by area (see _entry.css). Stacked
+   in source order until there is room for the side column. */
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: var(--space-4) var(--space-6);
+}
+
+.columns > :is(.side, .main) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap);
+	min-width: 0;
+}
+
+.columns > .side {
+	gap: var(--space-4);
+}
+
+@media (min-width: 58rem) {
+	.columns {
+		grid-template-columns: var(--width-side) minmax(0, 1fr);
+	}
+}
+
+.card {
+	min-width: 0;
+	padding: var(--card-pad);
+	background: var(--color-surface);
+	border: var(--border);
+	border-radius: var(--radius-card);
+}
+
+.card[data-roomy] {
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+	padding-bottom: clamp(1.5rem, 5vw, 3rem);
+}
+
+/* .prose wraps whatever orga-build emits for an .org body. Org headlines
+   arrive as h1..h6 inside nested div.section wrappers, so rhythm is set on
+   the elements themselves rather than with sibling selectors. */
+.prose {
+	max-width: var(--width-prose);
+	font-size: var(--text-lg);
+	line-height: var(--leading-prose);
+	overflow-wrap: break-word;
+}
+
+/* Headings inside prose are one level down from the page: an org `*` is a
+   section of the page, not the page title. */
+.prose h1 {
+	font-size: var(--text-2xl);
+	line-height: var(--leading-snug);
+	letter-spacing: normal;
+}
+
+.prose h2 {
+	font-size: var(--text-xl);
+}
+
+.prose :is(h3, h4, h5, h6) {
+	font-size: var(--text-lg);
+}
+
+.prose :is(h1, h2) {
+	margin-top: var(--space-12);
+	margin-bottom: var(--space-3);
+}
+
+.prose :is(h3, h4, h5, h6) {
+	margin-top: var(--space-8);
+	margin-bottom: var(--space-2);
+}
+
+.prose :is(p, ul, ol, dl, blockquote, pre, figure, table, hr) {
+	margin-block: var(--space-4);
+}
+
+.prose :is(pre, figure, table) {
+	margin-block: var(--space-6);
+}
+
+.prose li + li {
+	margin-top: var(--space-1);
+}
+
+.prose li > :is(ul, ol) {
+	margin-block: var(--space-1);
+}
+
+/* A definition list reads as terms with their meanings indented under them. */
+.prose dd {
+	padding-left: 2ch;
+}
+
+.prose dd + dt {
+	margin-top: var(--space-2);
+}
+
+/* Screenshots and clips sit in a frame, like a preview in the feed. */
+.prose :is(img, video) {
+	border: var(--outline);
+	border-radius: var(--radius-inner);
+}
+
+.prose > :first-child,
+.prose > .section:first-child > :first-child {
+	margin-top: 0;
+}
+
+.prose > :last-child {
+	margin-bottom: 0;
+}

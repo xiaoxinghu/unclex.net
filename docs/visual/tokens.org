@@ -1,0 +1,276 @@
+#+TITLE: Design System
+#+SUBTITLE: unclex.net
+#+DESCRIPTION: Tokens, base element styles and four layout primitives, written in plain CSS.
+#+OPTIONS: toc:nil
+
+* What this is
+A small, site-specific design system in plain CSS.
+
+It covers the *general* things only: colour, type, spacing, layout
+widths, edges, the look of bare HTML elements, and the page the cards sit
+on. Anything that only one page or one component needs (the header, posts,
+project rows, fact lists) is custom CSS written next to that component,
+using these tokens.
+
+The visual direction is /a feed and a store/: writing is posts in a feed,
+projects are apps in a store, and every page is cards in one centred
+column. It comes in themes, in the taste of Omarchy's theme menu. A theme
+changes the font, the type sizes, the corners and the border weight as well
+as the colours, so one layout reads as a soft light page (Dawn) or as a
+terminal (Tokyo Night).
+
+See =docs/visual/manifesto.org= for the why.
+
+* Files
+All under =design/=:
+
+| File           | Role                                                              |
+|----------------+-------------------------------------------------------------------|
+| =index.css=    | Entry point. Imports the five files below in order.               |
+| =fonts.css=    | Self-hosted =@font-face= rules and metric-matched fallbacks.      |
+| =tokens.css=   | Every token, on =:root=: the shared scale, then the default theme. |
+| =themes.css=   | The other themes. Each overrides the theme tokens, nothing else.  |
+| =base.css=     | How bare HTML elements look. Appearance, no margins.              |
+| =layout.css=   | =.page=, =.columns=, =.card= and =.prose=. The only four classes. |
+| =preview.html= | Spec sheet. Open it in a browser to see everything rendered.      |
+
+The fonts are self-hosted: latin subsets of DM Sans and JetBrains Mono,
+upright and italic, live in =design/fonts/= as variable files, declared in
+=fonts.css= with =font-display: optional=. =index.html= preloads the
+upright file of the family the reader's OS scheme starts with. Each family
+is followed in its token by "… Fallback" faces, system fonts resized to the
+web font's metrics, so text never re-wraps if the fallback shows. Changing
+a font file means regenerating its fallback numbers (Capsize metrics, as
+next/font does). The subsets have no arrows, so =→=, =←= and =↗= come from
+the fallback font.
+
+* How to use it
+Four rules.
+
+1. Write CSS, reference tokens. =color: var(--color-fg-muted)=, never a hex.
+2. Use the element defaults. A =<pre>= already looks right; don't restyle it.
+3. Custom CSS lives with its component, is named after it, and is not added
+   to =design/=.
+4. Look at a change in every theme. Mono text is about 15% wider than the
+   sans, and a card may have round corners or square ones: leave room, let
+   lines wrap, and take corners from the radius tokens.
+
+If you need a value that is not a token, ask whether an existing token
+fits. If none does and the value would appear in more than one place, add a
+token to =tokens.css= (and to every theme, if a theme should change it).
+Otherwise it is custom CSS.
+
+* Tokens
+All on =:root= in =tokens.css=, in two blocks: the *scale*, which is the
+same in every theme (spacing, widths, weights, motion), and the *theme
+tokens*, with Dawn's values, which each theme in =themes.css= overrides.
+
+** Colour (theme)
+Roles, not hues.
+
+| Token                   | Use                                                    |
+|-------------------------+--------------------------------------------------------|
+| =--color-bg=            | The page behind the cards                              |
+| =--color-surface=       | A card                                                 |
+| =--color-inset=         | Sunk into a card: code blocks, link previews           |
+| =--color-chip=          | Raised on a card: pills, the nav track, inline code    |
+| =--color-portrait=      | Behind the portrait drawing                            |
+| =--color-fg-strong=     | Headings, titles, names, strong text                   |
+| =--color-fg=            | Body copy                                              |
+| =--color-fg-muted=      | Descriptions, dates, labels                            |
+| =--color-border=        | A card's edge, hairlines between rows                  |
+| =--color-border-strong= | Outlined buttons, image frames                         |
+| =--color-accent=        | Links, the main button, focus rings                    |
+| =--color-on-accent=     | Text on the accent                                     |
+| =--color-solid=         | The chosen pill                                        |
+| =--color-on-solid=      | Text on the solid                                      |
+| =--color-selection=     | Text selection and =<mark>=                            |
+| =--color-ok=            | The dot of a live status (active, maintained)          |
+| =--color-warn=          | The dot of an unfinished status (wip), the draft notice |
+| =--tint-1= … =--tint-7= | Project icons: the glyph, on a wash of the same tint   |
+
+Rules:
+- Emphasis order: weight, then the text colour steps, then size. The accent last.
+- One accent: links, the main button (Follow, Get) and focus rings.
+- Every text colour passes 4.5:1 on the page, on a card and on a chip, in
+  every theme. Check a new theme's =fg-muted= on its =chip=: that pair is
+  the tightest.
+- =ok=, =warn= and the tints are for dots and glyphs, not words. The word
+  next to a dot stays text-coloured.
+
+** Fonts
+| Token         | Use                                                          |
+|---------------+--------------------------------------------------------------|
+| =--font-sans= | DM Sans (scale)                                              |
+| =--font-mono= | JetBrains Mono (scale): code, handles, small labels          |
+| =--font-body= | The theme's choice of the two for everything else (theme)    |
+
+Set =font-family= only where a piece is mono in every theme (code, the
+=@handle=, a kicker); everything else inherits =--font-body=.
+
+** Type scale (theme)
+Each theme sets its own sizes: a mono family runs wide and wants smaller
+steps than a sans.
+
+| Token            | Dawn  | Tokyo Night | Where                                         |
+|------------------+-------+-------------+-----------------------------------------------|
+| =--text-xs=      | 13    | 12.5        | labels, tiny meta                             |
+| =--text-sm=      | 14    | 13          | dates, descriptions, code blocks              |
+| =--text-md=      | 16    | 15          | default: UI and feed text                     |
+| =--text-lg=      | 17    | 15          | article prose, a post's title in the feed     |
+| =--text-xl=      | 18    | 16          | lead paragraphs, a card's heading             |
+| =--text-2xl=     | 22    | 20          | headings in prose, a featured headline        |
+| =--text-3xl=     | 26    | 23          | a name at the top of a card                   |
+| =--text-display= | 32–40 | 28–36       | page titles only, fluid                       |
+| =--text-code=    | 0.875em | 1em       | inline code beside the body font              |
+
+Line heights: =--leading-tight= (display) and =--leading-snug= (headings)
+are scale; =--leading-normal= (UI and lists) and =--leading-prose= (article
+prose) are theme. Weights: =normal= 400, =medium= 500, =bold= 700
+(headings, names, strong). =--tracking-tight= is for display size only.
+
+** Spacing (scale)
+=--space-1 2 3 4 5 6 8 12 16= = 4, 8, 12, 16, 20, 24, 32, 48, 64 px.
+
+Use =2= to =4= inside a card, =6= between groups in a card, =12= between
+prose sections.
+
+** Layout (scale)
+| Token           | Value         | Use                                             |
+|-----------------+---------------+-------------------------------------------------|
+| =--width-page=  | 1040px        | the column the whole site sits in               |
+| =--width-side=  | 300px         | the side column beside a feed or a document     |
+| =--width-prose= | 680px         | the reading measure                             |
+| =--page-pad=    | 16–24px fluid | the page's side padding                         |
+| =--card-pad=    | 20px          | a card's inner padding                          |
+| =--gap=         | 12px          | between cards in a column                       |
+| =--hit=         | 44px          | the least height of anything you press          |
+
+** Edges and shape
+| Token              | Value                                       | Kind  |
+|--------------------+---------------------------------------------+-------|
+| =--border=         | =var(--border-width) solid var(--color-border)= | scale |
+| =--rule=           | =1px solid var(--color-border)=             | scale |
+| =--outline=        | =1px solid var(--color-border-strong)=      | scale |
+| =--border-width=   | 1px in Dawn, 2px in Tokyo Night             | theme |
+| =--radius-card=    | a card                                      | theme |
+| =--radius-inner=   | a frame inside a card: previews, images, code | theme |
+| =--radius-small=   | inline code                                 | theme |
+| =--radius-pill=    | buttons, pills, the nav track               | theme |
+| =--radius-round=   | portraits                                   | theme |
+| =--radius-icon=    | a project icon's tile                       | theme |
+| =--shadow-raised=  | the current nav item; the only shadow       | theme |
+
+A card is =border: var(--border)= on =--color-surface= with
+=--radius-card=. Rows in a list are separated with =border-top:
+var(--rule)=. Never write a radius as a number: a square theme sets all of
+them to 0.
+
+** Switches (theme)
+Small things one theme has and another does not. A component reads them; a
+theme sets them.
+
+| Token              | Use                                                        |
+|--------------------+------------------------------------------------------------|
+| =--theme-name=     | The theme's name, shown on the theme switch                |
+| =--nav-current-bg=, =--nav-current-fg= | The current nav item                   |
+| =--nav-num=        | =inline= numbers the nav items like workspaces, =none= hides them |
+| =--nav-case=       | =lowercase= for a terminal's voice, else =none=            |
+| =--quiet-bg=, =--quiet-border= | The small Get button: filled, or outlined      |
+
+Add a switch only for a difference that cannot be said with the tokens
+above, and keep the selector in the component's CSS: =themes.css= holds
+values, never selectors for components.
+
+** Motion (scale)
+=--duration= (120ms) is the only transition speed. Transitions are for
+colour changes under the pointer; nothing moves. Declare them on the
+=:hover= state, not the resting one, so nothing can animate while a page
+loads.
+
+* Themes
+One attribute on =<html>=:
+
+| Attribute    | Values                  |
+|--------------+-------------------------|
+| =data-theme= | =dawn=, =tokyo-night=   |
+
+The inline script in =index.html= sets it before the first paint: the
+theme the reader picked with the switch in the header (kept in
+=localStorage= under =theme=), or without a pick, =dawn= for a light OS and
+=tokyo-night= for a dark one. Without JavaScript the site is Dawn, the
+values in =tokens.css=.
+
+| Theme       | Palette           | Body font      | Corners | Card edge | Nav                  |
+|-------------+-------------------+----------------+---------+-----------+----------------------|
+| Dawn        | Rosé Pine Dawn    | DM Sans        | round   | 1px       | a soft pill          |
+| Tokyo Night | Tokyo Night       | JetBrains Mono | square  | 2px       | numbered, lowercase  |
+
+To add a theme:
+1. Copy a block in =themes.css=, name it, and set every theme token. Never
+   introduce a token name there that isn't in =tokens.css=.
+2. Add its name to the =themes= list in the script in =index.html=; the
+   switch steps through that list.
+3. Set =color-scheme=: code blocks are highlighted with one light and one
+   dark Shiki theme (=orga.config.js=), and =color-scheme= picks between
+   them.
+4. Check the contrast pairs under Colour, and every page at phone width.
+
+* Base element styles
+=base.css= makes bare HTML look right so rendered org content needs no
+classes. Highlights:
+
+- =html= is =--font-body=, =--color-fg= on =--color-bg=.
+- Blocks have *no default margins*. Rhythm is =.prose='s job, so components
+  can lay out freely.
+- Headings are =fg-strong= and bold. =h1= is display size.
+- A bare link is accent-coloured and underlined; the underline firms up
+  on hover. Chrome (the header, cards, rows) turns the underline off in
+  its own CSS and takes the accent on hover instead. Focus is a 2px
+  accent outline.
+- Code is always mono. Inline code is =fg-strong= on a =chip=, sized by
+  =--text-code=. =<pre>= is an =inset= with a hairline, at =sm=; tokens
+  take their colour from the Shiki theme that matches the colour scheme.
+- Markers, =<th>= and =<figcaption>= are muted. =<dt>= is strong and bold.
+- =<mark>= and text selection use =selection=.
+- =.visually-hidden= is for a label only a screen reader needs. An element
+  marked =data-js= is hidden until the script has run.
+- Reduced motion disables transitions.
+
+* Layout primitives
+Four classes.
+
+- =.page=: the whole page. The header, the content and the footer line in
+  one centred column, up to =--width-page=.
+- =.columns=: a side column beside a main one, =--width-side= and the rest,
+  from =58rem= up; stacked in source order below that. Children take
+  =.side= and =.main=, each a column of cards. It is a grid, so a page can
+  place cards by area instead (the entry page does).
+- =.card=: a surface with the theme's edge and corners. =data-roomy= gives
+  the padding a document wants.
+- =.prose=: wraps rendered org content. Sets the reading measure, =lg=
+  size, and vertical rhythm by element. Org headlines arrive as =h1..h6=
+  inside nested =div.section= wrappers, so an org =*= renders as a section
+  heading (2xl), not a page title. Rhythm is set on elements, not siblings,
+  so the nesting doesn't matter.
+
+The root layout (=views/RootLayout.tsx=) provides the page; each view wraps
+its cards in it.
+
+* Not in the system
+Deliberately left to custom CSS, each using the tokens above:
+
+- The header and footer (=_nav.css=, =_layout.css=): the name, the nav
+  track, the theme switch
+- Buttons (=_button.css=): =.button=, its primary kind, and the quiet
+  =.action= under a post
+- Posts (=_post.css=): a piece of writing in the feed, with its byline and
+  its link preview
+- Projects as apps (=_app.css=): the icon, a row in a list, the chip under
+  a post, the small Get button
+- The feed's side column (=_feed.css=) and the store (=projects/_store.css=),
+  whose category filter is radio buttons and =:has()=, no JavaScript
+- Groups (=_group.css=): a card with a small heading, for the side column
+- Facts (=_facts.css=): label and value pairs
+- Status (=_status.css=): a dot and a word
+- The entry page frame (=_entry.css=): facts, document and links

@@ -1,0 +1,72 @@
+/* Buttons. `.button` is outlined; data-kind="primary" fills it with the
+   accent. `.action` is a quiet text button under a post. */
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--hit);
+	padding: 0 1.125rem;
+	background: none;
+	border: var(--outline);
+	border-radius: var(--radius-pill);
+	font-weight: var(--weight-medium);
+	color: var(--color-fg-strong);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.button:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+	transition:
+		color var(--duration),
+		border-color var(--duration);
+}
+
+.button[data-kind="primary"] {
+	padding-inline: 1.625rem;
+	background: var(--color-accent);
+	border-color: var(--color-accent);
+	font-weight: var(--weight-bold);
+	color: var(--color-on-accent);
+}
+
+.button[data-kind="primary"]:hover {
+	background: color-mix(
+		in srgb,
+		var(--color-accent) 85%,
+		var(--color-fg-strong)
+	);
+	color: var(--color-on-accent);
+}
+
+/* Stroke icons: rss, reply, link, theme. */
+.icon {
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.action {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	min-height: var(--hit);
+	padding: 0;
+	background: none;
+	border: 0;
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.action:hover {
+	color: var(--color-accent);
+}

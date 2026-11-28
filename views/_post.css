@@ -1,0 +1,114 @@
+/* A post in the feed: the portrait, then who and when, the text, a preview
+   of the piece, the projects it is about and the actions. */
+
+/* The actions are as tall as a finger needs, so the card's own bottom
+   padding can be small. */
+.post {
+	display: flex;
+	gap: var(--space-3);
+	padding-bottom: var(--space-2);
+}
+
+.post-avatar {
+	flex: none;
+	width: var(--hit);
+	height: var(--hit);
+	border-radius: var(--radius-round);
+	background: var(--color-portrait);
+	object-fit: cover;
+}
+
+.post-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+/* ---- Who and when ------------------------------------------------------- */
+.byline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--space-2);
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+.byline strong {
+	font-size: var(--text-md);
+}
+
+.handle {
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+.post-text {
+	text-wrap: pretty;
+}
+
+/* ---- Preview: the link to the piece ------------------------------------- */
+.preview {
+	display: block;
+	overflow: hidden;
+	background: var(--color-inset);
+	border: var(--rule);
+	border-radius: var(--radius-inner);
+	color: var(--color-fg-strong);
+	text-decoration: none;
+}
+
+/* A wide strip keeps its shape; a tall screenshot is cut to its top. */
+.preview img {
+	width: 100%;
+	max-height: 20rem;
+	object-fit: cover;
+	object-position: top;
+	border-bottom: var(--rule);
+}
+
+.preview-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: var(--space-3) var(--space-4);
+}
+
+.preview h2 {
+	font-size: var(--text-lg);
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+
+.preview:hover h2 {
+	color: var(--color-accent);
+}
+
+.preview-meta {
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+/* ---- Projects and actions ----------------------------------------------- */
+.post-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 var(--space-4);
+}
+
+.post-apps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-2);
+}
+
+.post-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.125rem;
+}

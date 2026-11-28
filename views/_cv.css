@@ -1,0 +1,106 @@
+/* CV: one card, dates in the margin, hairlines between roles. */
+
+.cv {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.cv > * {
+	width: 100%;
+	max-width: calc(var(--width-prose) + 12ch);
+}
+
+.cv-role {
+	margin-top: var(--space-2);
+	font-size: var(--text-xl);
+	color: var(--color-fg-strong);
+}
+
+.cv-contact,
+.cv-more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-6);
+	margin-top: var(--space-4);
+	font-size: var(--text-sm);
+}
+
+.cv-more {
+	display: block;
+	color: var(--color-fg-muted);
+}
+
+.cv h2 {
+	margin-bottom: var(--space-3);
+}
+
+.cv-summary {
+	max-width: var(--width-prose);
+	font-size: var(--text-lg);
+	line-height: var(--leading-prose);
+}
+
+/* ---- Roles -------------------------------------------------------------- */
+.cv-list {
+	padding: 0;
+	list-style: none;
+}
+
+.cv-entry {
+	display: grid;
+	grid-template-columns: 12ch minmax(0, var(--width-prose));
+	gap: var(--space-1) var(--space-3);
+	padding-block: var(--space-4);
+	border-top: var(--rule);
+}
+
+.cv-when,
+.cv-where {
+	font-size: var(--text-sm);
+	color: var(--color-fg-muted);
+}
+
+.cv-entry h3 {
+	font-size: var(--text-md);
+}
+
+.cv-where {
+	margin-bottom: var(--space-2);
+}
+
+/* Dates move above the role on narrow screens. */
+@media (max-width: 45rem) {
+	.cv-entry {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---- Print: just the CV, black on white --------------------------------- */
+@media print {
+	:root {
+		color-scheme: light;
+	}
+
+	html,
+	.card {
+		background: none;
+	}
+
+	.page,
+	.cv {
+		padding: 0;
+	}
+
+	.cv {
+		border: 0;
+	}
+
+	.cv-more {
+		display: none;
+	}
+
+	.cv-entry {
+		break-inside: avoid;
+	}
+}
