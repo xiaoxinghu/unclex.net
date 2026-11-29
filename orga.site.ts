@@ -36,87 +36,71 @@ export default defineSite({
 		cv: './views/CV.tsx',
 		standalone: './views/Standalone.tsx',
 	},
-	async resolve(ctx) {
-		const writing = await ctx.scan('writing/**/*.org', {
+	// The site, by URL. `org` is a file of the content folder, or with a
+	// placeholder the files to make a page each from: {slug} is a file's
+	// `#+slug:` or its name, {path} its path.
+	pages: {
+		// intro.org is the bio beside the feed.
+		'/': {
+			view: 'home',
+			org: 'intro.org',
+			data: {
+				title: 'Xiaoxing',
+				description:
+					'Personal anchor website - a connected system of projects, writing, and ideas.',
+			},
+		},
+		'/writing': {
+			view: 'writing',
+			org: 'intro.org',
+			data: {
+				title: 'Writing',
+				description:
+					'Essays and technical notes about projects, design decisions, and engineering philosophy.',
+			},
+		},
+		'/projects': {
+			view: 'projects',
+			data: {
+				title: 'Projects',
+				description:
+					"A collection of tools, apps, and systems I've built to solve real problems.",
+			},
+		},
+		'/about': {
+			view: 'about',
+			org: 'about/index.org',
+			data: {
+				title: 'About - Xiaoxing',
+				description: 'Who I am, what I care about and how to reach me.',
+			},
+		},
+		'/cv': {
+			view: 'cv',
+			data: {
+				title: 'CV | Xiaoxing',
+				description: 'Resume and professional experience of Xiaoxing Hu.',
+			},
+		},
+		'/writing/{slug}': {
+			view: 'post',
+			org: 'writing/**/*.org',
+			collection: 'writing',
 			extend: (doc) => ({ words: wordsOf(doc.source) }),
-		})
-		const underProjects = await ctx.scan('projects/**/*.org')
-		// projects/portal/index.org and projects/readable.org are projects;
-		// projects/redline/privacy.org is a page of one.
-		const depth = (pathSlug: string) => pathSlug.split('/').filter(Boolean).length
-		const projects = underProjects.filter((doc) => depth(doc.pathSlug) === 2)
-		const projectPages = underProjects.filter((doc) => depth(doc.pathSlug) > 2)
-
-		// The bio beside the feed, on the home page and the writing index.
-		const intro = await ctx.scanOne('intro.org')
-		const about = await ctx.scanOne('about/index.org')
-
-		return {
-			pages: [
-				{
-					route: '/',
-					view: 'home',
-					org: intro,
-					data: {
-						title: 'Xiaoxing',
-						description:
-							'Personal anchor website - a connected system of projects, writing, and ideas.',
-					},
-				},
-				{
-					route: '/writing',
-					view: 'writing',
-					org: intro,
-					data: {
-						title: 'Writing',
-						description:
-							'Essays and technical notes about projects, design decisions, and engineering philosophy.',
-					},
-				},
-				{
-					route: '/projects',
-					view: 'projects',
-					data: {
-						title: 'Projects',
-						description:
-							"A collection of tools, apps, and systems I've built to solve real problems.",
-					},
-				},
-				{
-					route: '/about',
-					view: 'about',
-					org: about,
-					data: {
-						title: 'About - Xiaoxing',
-						description: 'Who I am, what I care about and how to reach me.',
-					},
-				},
-				{
-					route: '/cv',
-					view: 'cv',
-					data: {
-						title: 'CV | Xiaoxing',
-						description: 'Resume and professional experience of Xiaoxing Hu.',
-					},
-				},
-				...writing.map((doc) => ({
-					route: `/writing/${doc.data.slug ?? doc.slug}`,
-					view: 'post',
-					org: doc,
-				})),
-				...projects.map((doc) => ({
-					route: `/projects/${doc.data.slug ?? doc.slug}`,
-					view: 'project',
-					org: doc,
-				})),
-				...projectPages.map((doc) => ({
-					route: doc.pathSlug,
-					view: 'standalone',
-					org: doc,
-				})),
-			],
-			endpoints: [{ route: '/rss.xml', module: './endpoints/rss.xml.ts' }],
-			collections: { writing, projects },
-		}
+		},
+		// projects/readable.org and projects/portal/index.org are projects.
+		'/projects/{slug}': {
+			view: 'project',
+			org: ['projects/*.org', 'projects/*/index.org'],
+			collection: 'projects',
+		},
+		// Anything else in a project's folder is a page of it:
+		// projects/redline/privacy.org is /projects/redline/privacy.
+		'/{path}': {
+			view: 'standalone',
+			org: 'projects/*/**/*.org',
+			exclude: ['projects/*/index.org'],
+		},
 	},
+	endpoints: { '/rss.xml': './endpoints/rss.xml.ts' },
 })

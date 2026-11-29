@@ -1,4 +1,4 @@
-The machinery of unclex.net with no content in it: views, a design system and the RSS feed. `orga-build <content> --site <this folder>` renders a folder of org files with it; the content is github.com/xiaoxinghu/unclex. `orga.site.ts` maps that folder's files to routes and views. orga-build is niche: read "A site apart from its content" in `../../orgapp/orgajs/packages/orga-build/README.org` before guessing at its API.
+The machinery of unclex.net with no content in it: views, a design system and the RSS feed. `orga-build <content> --site <this folder>` renders a folder of org files with it; the content is github.com/xiaoxinghu/unclex. `orga.site.ts` is the site by URL: its `pages` map gives each route its view and its file, or with `{slug}` or `{path}` the files to make a page each from. orga-build is niche: read "A site apart from its content" in `../../orgapp/orgajs/packages/orga-build/README.org` before guessing at its API.
 
 ## Running it
 
@@ -22,7 +22,7 @@ Dev reloads content and views as they change and restarts on an `orga.site.ts` e
 
 - A view renders a whole page and wraps itself in `RootLayout`; nothing wraps it. It receives the org file's exports, the page's `data`, `slug`, its `entry` from `orga-build:content`, and the compiled org as `children`.
 - Shared pieces live in `views/_components.tsx` (`PostCard`, `AppRow`, `AppIcon`, `Get`, `Group`, `Facts`, `PageHead`…), the feed in `views/_feed.tsx`, the project and writing page frame in `views/_entry.tsx`, and content queries in `views/_content.ts`; reuse them for new lists and pages.
-- An org page's `headings` (`{ level, id, text }`, as rendered) arrive as a prop with its other exports. What a list needs from another page's source (a post's word count) is computed in `resolve()` by `lib/org-meta.ts` and read from `entry.extra`.
+- An org page's `headings` (`{ level, id, text }`, as rendered) arrive as a prop with its other exports. What a list needs from another page's source (a post's word count) is computed by its route's `extend` in `orga.site.ts`, with `lib/org-meta.ts`, and read from `entry.extra`.
 - Pages are static HTML with no JavaScript of their own. The one script is inline in `index.html`: it sets the theme before first paint and runs the theme switch and "Copy link" (elements marked `data-js` are hidden without it). Anything else interactive goes in its own module that starts with `'use client'` (an island); island props must be JSON-serializable.
 
 ## Styling
