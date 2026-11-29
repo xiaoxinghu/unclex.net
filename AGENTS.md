@@ -1,15 +1,15 @@
-The machinery of unclex.net with no content in it: views, a design system and the RSS feed. `orga-build <content> --site <this folder>` renders a folder of org files with it; the content is github.com/xiaoxinghu/unclex. `orga.site.ts` is the site by URL: its `pages` map gives each route its view and its file, or with `{slug}` or `{path}` the files to make a page each from. orga-build is niche: read "A site apart from its content" in `../../orgapp/orgajs/packages/orga-build/README.org` before guessing at its API.
+The machinery of unclex.net with no content in it: views, a design system and the RSS feed. `orga-build <content> --site <this folder>` renders a folder of org files with it; the content is github.com/xiaoxinghu/unclex. `orga.site.ts` is the site by URL: its `pages` map gives each route its view and its file, or with `{slug}` or `{path}` the files to make a page each from. orga-build is niche: read "A site apart from its content" in `node_modules/orga-build/README.org` before guessing at its API.
 
 ## Running it
 
-Until an orga-build with `--site` is on npm, the CLI runs from a checkout of github.com/orgapp/orgajs (`pnpm install` and `pnpm --filter orga run build` for the parser it runs on, then `pnpm exec tsc --build --clean && pnpm exec tsc --build` for the types `bun run typecheck` reads):
+orga-build is a dev dependency (`bun install`), 0.12 or later for `--site` and the `pages` map. The content is another folder, named on the command line:
 
 ```bash
-node ../../orgapp/orgajs/packages/orga-build/cli.js dev <content> --site .
-node ../../orgapp/orgajs/packages/orga-build/cli.js build <content> --site . -o <outDir>
+bunx orga-build dev <content> --site .
+bunx orga-build build <content> --site . -o <outDir>
 ```
 
-Dev reloads content and views as they change and restarts on an `orga.site.ts` edit. `bun run typecheck` reads orga-build's types from the same checkout (see `tsconfig.json`).
+Dev reloads content and views as they change and restarts on an `orga.site.ts` edit. `bun run typecheck` checks `orga.site.ts` and the views against orga-build's types. Without a checkout of this repository, `orga-build build <content> --site github:xiaoxinghu/unclex.net` clones it and installs what it needs.
 
 ## Content this site expects
 

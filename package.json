@@ -13,6 +13,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.4.4",
 		"@types/react": "^19.2.14",
+		"orga-build": "^0.12.0",
 		"typescript": "^5.9.3"
 	}
 }

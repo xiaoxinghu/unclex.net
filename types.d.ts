@@ -1,3 +1,5 @@
+/// <reference types="orga-build/client" />
+
 declare module '*.svg' {
 	const src: string
 	export default src
